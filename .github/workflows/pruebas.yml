@@ -1,0 +1,24 @@
+name: Pruebas
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Correr pruebas (JUnit + Cucumber)
+        run: ./mvnw -B test
+      - name: Guardar informe de Cucumber
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-cucumber
+          path: target/cucumber-report.html
